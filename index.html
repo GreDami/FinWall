@@ -721,10 +721,11 @@
 <!-- Footer -->
 <footer>
   <div class="f-logo">Fin<span>Wall</span></div>
-  <small data-i18n="footer_copy">© 2026 Gredami. All rights reserved.</small>
+  <small data-i18n="footer_copy">© 2026 GreDami. All rights reserved.</small>
   <div class="f-links">
     <a href="https://gredami.github.io/FinWall-Privacy" target="_blank" data-i18n="footer_privacy">Privacy Policy</a>
     <a href="mailto:support@finwall.app" data-i18n="footer_support">Support</a>
+    <a href="https://gredami.com/" target="_blank" rel="noopener" data-i18n="footer_made" data-i18n-href="footer_made_url">Designed by GreDami</a>
   </div>
 </footer>
 
@@ -890,7 +891,8 @@ const T = {
     cta_p:'Free to download. No subscription. No account required. Available exclusively on iOS.',
     cta_dl_small:'Download on the', cta_dl_big:'App Store',
     footer_privacy:'Privacy Policy', footer_support:'Support',
-    footer_copy:'© 2026 Gredami. All rights reserved.'
+    footer_made:'Designed by GreDami', footer_made_url:'https://gredami.com/',
+    footer_copy:'© 2026 GreDami. All rights reserved.'
   },
   fr: {
     nav_features:'Fonctionnalités', nav_screenshots:'Captures', nav_savings:'Épargne',
@@ -931,7 +933,8 @@ const T = {
     cta_p:'Gratuit à télécharger. Sans abonnement. Sans compte. Disponible exclusivement sur iOS.',
     cta_dl_small:'Télécharger sur', cta_dl_big:'App Store',
     footer_privacy:'Politique de confidentialité', footer_support:'Support',
-    footer_copy:'© 2026 Gredami. Tous droits réservés.'
+    footer_made:'Conçu par GreDami', footer_made_url:'https://gredami.com/fr/',
+    footer_copy:'© 2026 GreDami. Tous droits réservés.'
   },
   es: {
     nav_features:'Funciones', nav_screenshots:'Capturas', nav_savings:'Ahorro',
@@ -972,7 +975,8 @@ const T = {
     cta_p:'Descarga gratuita. Sin suscripción. Sin cuenta. Disponible exclusivamente en iOS.',
     cta_dl_small:'Disponible en', cta_dl_big:'App Store',
     footer_privacy:'Política de privacidad', footer_support:'Soporte',
-    footer_copy:'© 2026 Gredami. Todos los derechos reservados.'
+    footer_made:'Diseñado por GreDami', footer_made_url:'https://gredami.com/es/',
+    footer_copy:'© 2026 GreDami. Todos los derechos reservados.'
   },
   ru: {
     nav_features:'Функции', nav_screenshots:'Скриншоты', nav_savings:'Накопления',
@@ -1013,7 +1017,8 @@ const T = {
     cta_p:'Бесплатно. Без подписки. Без аккаунта. Только для iOS.',
     cta_dl_small:'Скачать в', cta_dl_big:'App Store',
     footer_privacy:'Политика конфиденциальности', footer_support:'Поддержка',
-    footer_copy:'© 2026 Gredami. Все права защищены.'
+    footer_made:'Разработано в GreDami', footer_made_url:'https://gredami.com/ru/',
+    footer_copy:'© 2026 GreDami. Все права защищены.'
   }
 };
 
@@ -1024,6 +1029,9 @@ function setLang(lang) {
   });
   document.querySelectorAll('[data-i18n-html]').forEach(el => {
     if (t[el.dataset.i18nHtml] !== undefined) el.innerHTML = t[el.dataset.i18nHtml];
+  });
+  document.querySelectorAll('[data-i18n-href]').forEach(el => {
+    if (t[el.dataset.i18nHref] !== undefined) el.href = t[el.dataset.i18nHref];
   });
   document.querySelectorAll('.ls-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   document.documentElement.lang = lang;
